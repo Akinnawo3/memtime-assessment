@@ -1,4 +1,6 @@
-const API_KEY = "t2On0w9hkjQNrfnKEaO7FhsVrfPLXZS2";
+// @ts-ignore
+const API_KEY = import.meta.env.VITE_API_KEY;
+
 const BASE_URL = "https://interview-api.memtime-demo.deno.net/api/v1";
 
 class ApiErrorException extends Error {
@@ -12,8 +14,11 @@ class ApiErrorException extends Error {
 }
 
 class RateLimitError extends Error {
-  constructor(public retryAfter?: number) {
-    super("Rate limit exceeded. Please try again later.");
+  constructor(
+    public retryAfter?: number,
+    message?: string,
+  ) {
+    super(message || "Rate limit exceeded. Please try again later.");
     this.name = "RateLimitError";
   }
 }
@@ -21,6 +26,7 @@ class RateLimitError extends Error {
 async function handleResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
     if (response.status === 429) {
+      console.log("rate limit error", response.statusText);
       throw new RateLimitError();
     }
 

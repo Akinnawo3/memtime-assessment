@@ -48,7 +48,7 @@ export const TimeEntriesList: FC<TimeEntriesListProps> = ({ onEditEntry }) => {
   }
 
   if (error) {
-    return <ErrorMessage title="Failed to load time entries" message="There was an error loading your time entries. Please try again." onRetry={() => refetch()} />;
+    return <ErrorMessage title={error.message || "Failed to load time entries"} message="There was an error loading your time entries. Please try again." onRetry={() => refetch()} />;
   }
 
   return (
