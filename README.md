@@ -1,34 +1,25 @@
-# MemTime Task - Senior JavaScript Engineer
+# MemTime Assessment
 
-A React TypeScript application for managing time entries with a client-project-task hierarchy.
+React TypeScript application implementing memtime's take-home task requirements.
 
 ## Features
 
-- **Task 1**: Hierarchical display of clients, projects, and tasks
-- **Task 2**: Time entries list with pagination
-- **Task 3**: Create/Update time entries with form validation
-- **Production-ready features**:
-  - Rate limiting awareness (15 requests/minute)
-  - Comprehensive error handling`
-  - Responsive UI with Tailwind CSS
-  - React Query for data fetching
-  - TypeScript for type safety
-  - Modular component architecture
+- Client-project-task hierarchy view
+- Time entries list with pagination
+- Create/update time entries with validation
+- Error handling & rate limit awareness
+- TanStack Query for API integration
+- Tailwind CSS for styling
 
-## Tech Stack
+## Setup
 
-- React 18
-- TypeScript
-- React Query (TanStack Query)
-- React Hook Form
-- date-fns
-- Tailwind CSS
-- Vite
+1. Clone repo: `git clone https://github.com/Akinnawo3/memtime-assessment.git`
+2. Install: `npm install`
+3. Add API key to `.env`: `VITE_API_KEY=your_key_here`
+4. Run: `npm run dev`
 
-## Getting Started
+## Notes
 
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+- Uses environment variables for API key security
+- Includes comprehensive error handling
+- One testing note: Time entry ID 0 with task ID 405 returns 404 on updates
